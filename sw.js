@@ -1,4 +1,4 @@
-const CACHE='jalsa-v14';
+const CACHE='jalsa-v15';
 const FILES=['./','index.html','en/','en/index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-48.png',
  'fonts/tajawal-arabic-400-normal.woff2','fonts/tajawal-arabic-500-normal.woff2','fonts/tajawal-arabic-700-normal.woff2','fonts/tajawal-arabic-800-normal.woff2','fonts/reem-kufi-arabic-600-normal.woff2','fonts/reem-kufi-arabic-700-normal.woff2','fonts/tajawal-latin-400-normal.woff2','fonts/tajawal-latin-500-normal.woff2','fonts/tajawal-latin-700-normal.woff2','fonts/tajawal-latin-800-normal.woff2','fonts/reem-kufi-latin-600-normal.woff2','fonts/reem-kufi-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});

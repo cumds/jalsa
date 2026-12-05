@@ -2328,6 +2328,7 @@ var qrcode = function() {
     --bg:#1a1410; --card:#271e17; --card2:#33271d; --line:#4a3a2b;
     --text:#f6ece0; --muted:#bfa98f; --gold:#e8b04b; --gold2:#f3c86e;
     --red:#e2674f; --green:#6cbf84; --blue:#6aa8d8; --radius:20px;
+    --red-btn:#c4513b; --field:#8a7560; --ring:var(--text);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;min-height:100%}
@@ -2344,17 +2345,17 @@ var qrcode = function() {
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
   .row{display:flex;gap:10px;align-items:center}
   .row>.btn{flex:1}
-  input[type=text]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);color:var(--text);
+  input[type=text]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--field);color:var(--text);
     font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;outline:none}
   input[type=text]:focus{border-color:var(--gold)}
   button{font:inherit;cursor:pointer;border:none;border-radius:16px;font-weight:700}
   .btn{display:block;width:100%;padding:17px;font-size:20px;background:var(--gold);color:#2a1c0c;margin-top:12px;transition:transform .1s}
   .btn:active{transform:scale(.97)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn.red{background:var(--red);color:#fff}
+  .btn.red{background:var(--red-btn);color:#fff}
   .btn.green{background:var(--green);color:#10281a}
   .btn.small{padding:12px;font-size:17px}
-  .btn:disabled{opacity:.4}
+  .btn:disabled{background:var(--card2);color:var(--muted);border:1px dashed var(--field);cursor:not-allowed}
   .add{background:var(--gold);color:#2a1c0c;padding:14px 18px;font-size:18px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:8px;font-size:17px}
@@ -2373,7 +2374,7 @@ var qrcode = function() {
   .cats{display:flex;flex-wrap:wrap;gap:8px}
   .cat{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:999px;font-size:17px;font-weight:500}
   .cat.sel{background:var(--gold);color:#2a1c0c;border-color:var(--gold)}
-  .cat:disabled{opacity:.35}
+  .cat:disabled{opacity:.55;color:var(--muted);border-style:dashed;cursor:not-allowed}
   .big{min-height:48vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
     background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 20px}
   .big .lbl{color:var(--muted);font-size:18px;line-height:1.6}
@@ -2391,7 +2392,7 @@ var qrcode = function() {
   .opts.one{grid-template-columns:1fr}
   .opt{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:14px;font-size:18px;border-radius:14px;line-height:1.4}
   .opt.right{background:var(--green);color:#10281a;border-color:var(--green)}
-  .opt.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+  .opt.wrong{background:var(--red-btn);color:#fff;border-color:var(--red-btn)}
   .opt.picked{background:var(--gold);color:#2a1c0c;border-color:var(--gold)}
   .scores{display:grid;gap:8px}
   .score{display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:10px 14px;border-radius:12px;font-size:17px}
@@ -2441,7 +2442,7 @@ var qrcode = function() {
   @keyframes up{to{transform:translateY(-80px);opacity:0}}
 
   /* ===== الوضع النهاري ===== */
-  html[data-theme=light]{--bg:#f7f0e4;--card:#fffaf1;--card2:#f1e6d4;--line:#e3d2b8;--text:#2a1c0c;--muted:#7d6548;--gold:#d99a2b;--gold2:#a86c0c;--red:#d4553d;--green:#4fa66b;--blue:#3f86c0}
+  html[data-theme=light]{--bg:#f7f0e4;--card:#fffaf1;--card2:#f1e6d4;--line:#e3d2b8;--text:#2a1c0c;--muted:#7d6548;--gold:#d99a2b;--gold2:#a86c0c;--red:#d4553d;--green:#4fa66b;--blue:#3f86c0;--field:var(--muted)}
   html[data-theme=light] body{background-image:radial-gradient(circle at 50% -10%,#f1dcb6 0%,transparent 55%)}
   html[data-theme=light] .chip button,html[data-theme=light] .item button,html[data-theme=light] .step button{background:#e8d9c2;color:#5a4630}
   html[data-theme=light] .taboo div{color:#b2402b;background:rgba(212,85,61,.12)}
@@ -2556,12 +2557,20 @@ var qrcode = function() {
   @keyframes spin{to{transform:rotate(360deg)}}
   .crown{font-size:54px;line-height:1;animation:pop .6s .15s both}
   .glow .name{font-size:50px;background:linear-gradient(100deg,#e8b04b,#fff3d6,#e8b04b);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+  /* ===== الوصول: حلقة التركيز وتقليل الحركة ===== */
+  :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+  input[type=text]:focus-visible{outline-offset:1px}
+  #mqBoard :focus-visible{outline:none;stroke:var(--ring);stroke-width:9}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .dallah .steam path{opacity:.5}
+  }
 </style>
 </head>
 <body>
 <div class="tools"><button class="sound" id="snd" aria-label="الصوت" data-silent="1">🔊</button><button class="sound" id="thm" aria-label="الوضع النهاري">☀️</button><button class="sound lng" id="lng" aria-label="English">EN</button></div>
 <button class="quit" id="quit" aria-label="خروج">✕ خروج</button>
-<canvas id="fx"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="splash" role="button" aria-label="ابدأ">
   <div class="stars"></div>
   <div class="sadu s-top"></div>
@@ -2681,7 +2690,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>يلا نلعب</button>
-    <p class="count" style="opacity:.6">نسخة ١٤ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
+    <p class="count" style="opacity:.6">نسخة ١٥ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
   </section>
 
   <!-- القائمة -->
@@ -2923,7 +2932,7 @@ var qrcode = function() {
   <section class="screen" id="s-draw">
     <div class="bar"><div class="timer mini" id="drawTimer"></div>
       <div class="row" style="gap:6px" id="pens"></div></div>
-    <canvas id="pad"></canvas>
+    <canvas id="pad" role="img" aria-label="لوحة الرسم"></canvas>
     <div class="row" style="margin-top:4px">
       <button class="btn green" id="drawGot">أحد خمّنها ✓</button>
       <button class="btn ghost" id="drawGive">ما أحد عرفها</button>
@@ -3016,7 +3025,7 @@ var qrcode = function() {
     <div class="cats" id="wheelQs" style="margin-bottom:12px"></div>
     <div style="position:relative">
       <div class="pointer">▼</div>
-      <canvas id="wheel"></canvas>
+      <canvas id="wheel" role="img" aria-label="عجلة الحظ"></canvas>
     </div>
     <div class="live" id="wheelRes" style="display:block;min-height:34px;font-size:24px"></div>
     <button class="btn" id="spin">دوّر 🎡</button>
@@ -3050,7 +3059,7 @@ var qrcode = function() {
     <h2>شارك اللعبة</h2>
     <div class="card" style="text-align:center">
       <p class="hint" style="margin-top:0">خلّ اللي معك يصوّر الباركود بكاميرا جواله</p>
-      <canvas id="qr" style="background:#fff;border-radius:16px;padding:12px;width:220px;height:220px"></canvas>
+      <canvas id="qr" role="img" aria-label="رمز QR لرابط اللعبة" style="background:#fff;border-radius:16px;padding:12px;width:220px;height:220px"></canvas>
       <div style="direction:ltr;margin-top:10px;font-weight:700" id="shareUrl"></div>
     </div>
     <a class="btn green" id="waLink" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">أرسلها في الواتساب</a>
@@ -3328,6 +3337,7 @@ const fx=$('fx'),fctx=fx.getContext('2d');let parts=[],fxOn=false;
 function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}
 addEventListener('resize',sizeFx);sizeFx();
 function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const cols=['#e8b04b','#f3c86e','#6cbf84','#e2674f','#6aa8d8','#f6ece0'],W=fx.width,dp=devicePixelRatio;
   for(let i=0;i<140;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:fx.height*.35,vx:(Math.random()-.5)*16*dp,
     vy:(-Math.random()*14-6)*dp,s:(Math.random()*6+5)*dp,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:0});
