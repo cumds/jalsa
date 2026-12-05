@@ -2433,8 +2433,6 @@ var qrcode = function() {
   .step button{width:38px;height:38px;border-radius:50%;background:#4a3a2b;color:var(--text);font-size:20px}
   .step b{min-width:44px;text-align:center}
   .out{opacity:.4;text-decoration:line-through}
-  .live{display:none;text-align:center;margin-top:18px;font-size:18px;color:var(--gold2);font-weight:700}
-  .live b{font-size:24px}
   .quit{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:5;background:var(--card);border:1px solid var(--line);
     color:var(--muted);height:44px;padding:0 16px;border-radius:999px;font-size:16px;display:none}
   .quit.on{display:block}
@@ -2662,8 +2660,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>Let's play</button>
-    <div class="live" id="live"></div>
-    <p class="count" style="opacity:.6">Version 11 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
+    <p class="count" style="opacity:.6">Version 12 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
   </section>
 
   <!-- القائمة -->
@@ -3341,16 +3338,6 @@ class Timer{
   get running(){return !!this.int}
 }
 
-// ================= عدّاد الجولات (رقم واحد مشترك، بدون أي بيانات عن اللاعبين) =================
-const CNT='https://abacus.jasoncameron.dev', CNT_KEY='cumds-jalsa/rounds', CNT_MIN=20;
-function showCount(v){v=parseInt(v,10);if(!(v>=CNT_MIN))return;
-  let t;try{t=v.toLocaleString('en-US')}catch(e){t=ar(v)}
-  $('live').innerHTML=`🔥 <b>${t}</b> rounds played so far`;$('live').style.display='block'}
-function cntFetch(path){try{const c=new AbortController();setTimeout(()=>c.abort(),5000);
-  return fetch(`${CNT}/${path}/${CNT_KEY}`,{signal:c.signal,cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))}catch(e){return Promise.reject(e)}}
-function loadCount(){cntFetch('get').then(d=>showCount(d.value)).catch(()=>{})}
-function countRound(){cntFetch('hit').then(d=>showCount(d.value)).catch(e=>{if(e===404)cntFetch('create').catch(()=>{})})}
-loadCount();
 
 // ================= اللاعبين وسجل الليلة =================
 let players = store.get('jalsa_players', []);
@@ -3369,7 +3356,6 @@ $('addForm').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim();
   if(players.length>=16){modal('Maximum is 16 players');return}
   players.push(v);$('nameIn').value='';savePlayers();$('nameIn').focus()};
 $('toModes').onclick=()=>go('s-modes');
-document.querySelectorAll('[data-go="s-home"]').forEach(b=>b.addEventListener('click',loadCount));
 renderPlayers();
 
 function renderTally(){
@@ -3430,8 +3416,8 @@ function showPass(){
   $('passCount').textContent=`${round.idx+1} of ${players.length}`;
   go('s-pass');anim($('passBox'),'pop');
 }
-$('spyStart').onclick=()=>{countRound();startSpy()};
-$('spyAgain').onclick=()=>{countRound();startSpy()};
+$('spyStart').onclick=()=>{startSpy()};
+$('spyAgain').onclick=()=>{startSpy()};
 $('reveal').onclick=()=>{
   const p=round.order[round.idx], isSpy=round.spies.includes(p);
   $('wordBox').innerHTML = isSpy
@@ -3512,7 +3498,7 @@ function renderPacks(){
 }
 document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{packGame=b.dataset.pack;renderPacks();go('s-packs')});
 function deckFrom(g){const P=packsOf(g);return shuffle([...new Set(selPacks[g].flatMap(k=>P[k]))])}
-$('packsGo').onclick=()=>{countRound();if(packGame==='who'){whoDeck=deckFrom('who');nextWho();go('s-who')}else{dareDeck=deckFrom('dare');scores={};turn=Math.floor(Math.random()*players.length)-1;nextDare();go('s-dare')}};
+$('packsGo').onclick=()=>{if(packGame==='who'){whoDeck=deckFrom('who');nextWho();go('s-who')}else{dareDeck=deckFrom('dare');scores={};turn=Math.floor(Math.random()*players.length)-1;nextDare();go('s-dare')}};
 
 // مين فينا
 let whoDeck=[];
@@ -3537,7 +3523,7 @@ $('dareSkip').onclick=nextDare;
 let tlDeck=[], tlTurn=-1, tlScores={};
 function tlTopic(){if(!tlDeck.length)tlDeck=shuffle(TL_TOPICS);$('tlQ').textContent=tlDeck.pop();anim($('tlQ'),'flip')}
 function tlNext(){tlTurn=(tlTurn+1)%players.length;$('tlName').textContent=players[tlTurn];anim($('tlName'),'pop');tlTopic();scoreList('tlScores',tlScores)}
-$('startTL').onclick=()=>{countRound();tlScores={};tlTurn=Math.floor(Math.random()*players.length)-1;tlNext();go('s-tl')};
+$('startTL').onclick=()=>{tlScores={};tlTurn=Math.floor(Math.random()*players.length)-1;tlNext();go('s-tl')};
 $('tlFool').onclick=e=>{const p=players[tlTurn];tlScores[p]=(tlScores[p]||0)+1;award([p]);SFX.point();plusOne(e.currentTarget);tlNext()};
 $('tlCaught').onclick=()=>{SFX.bad();tlNext()};
 $('tlSkip').onclick=tlTopic;
@@ -3574,7 +3560,7 @@ function startMatch(){
   if(teamGame==='quiz'){match.deck=shuffle(QUIZ).slice(0,Math.min(12,QUIZ.length));nextQuiz();return}
   showTurn();
 }
-$('teamsGo').onclick=()=>{countRound();startMatch()};
+$('teamsGo').onclick=()=>{startMatch()};
 $('matchAgain').onclick=()=>{splitTeams();renderTeams();go('s-teams')};
 
 function showTurn(){
@@ -3668,7 +3654,7 @@ function raceShow(){
   $('raceLeft').innerHTML=players.map(x=>`<span class="${race.alive.includes(x)?'':'out'}">${esc(x)}</span>`).join(' · ');
   raceTimer.start(race.secs);
 }
-function raceStart(){countRound();race={alive:shuffle(players),i:0,secs:7};raceTopic();go('s-race');raceShow()}
+function raceStart(){race={alive:shuffle(players),i:0,secs:7};raceTopic();go('s-race');raceShow()}
 function raceNext(){race.i=(race.i+1)%race.alive.length;raceShow()}
 function raceKick(){
   raceTimer.stop();const out=race.alive[race.i];SFX.bad();buzz(200);
@@ -3699,7 +3685,7 @@ $('pad').addEventListener('pointermove',e=>{if(!drawing)return;const p2=pt(e);pc
   pctx.beginPath();pctx.moveTo(lastPt.x,lastPt.y);pctx.lineTo(p2.x,p2.y);pctx.stroke();lastPt=p2});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>$('pad').addEventListener(ev,()=>drawing=false));
 function drawPass(){const p=draw.order[draw.i%draw.order.length];draw.drawer=p;$('drawName').textContent=p;scoreList('drawScores',draw.pts);go('s-drawPass');anim($('drawPassBox'),'pop')}
-$('startDraw').onclick=()=>{countRound();draw={order:shuffle(players),i:0,pts:{},deck:shuffle(DRAW)};drawPass()};
+$('startDraw').onclick=()=>{draw={order:shuffle(players),i:0,pts:{},deck:shuffle(DRAW)};drawPass()};
 $('drawSee').onclick=()=>{if(!draw.deck.length)draw.deck=shuffle(DRAW);draw.word=draw.deck.pop();$('drawWord').textContent=draw.word;SFX.reveal();go('s-drawWord');anim($('drawWord'),'flip')};
 $('drawGo').onclick=()=>{pen=PENS[0];renderPens();go('s-draw');sizePad();SFX.whoosh();drawTimer.start(80)};
 $('drawGot').onclick=()=>{drawTimer.stop();$('drawWhoList').innerHTML=players.filter(p=>p!==draw.drawer).map(p=>`<button class="opt" style="text-align:left">${esc(p)}</button>`).join('');
@@ -3718,7 +3704,7 @@ let story=null;
 function storyTurn(){const p=story.order[story.i%story.order.length];if(!story.deck.length)story.deck=shuffle(STORY_WORDS);
   $('storyName').textContent=p;$('storyWord').textContent=story.deck.pop();$('storyCount').textContent=`Sentence #${story.i+1}`;
   anim($('storyName'),'pop');anim($('storyWord'),'flip')}
-function storyNew(){countRound();story={order:shuffle(players),i:0,deck:shuffle(STORY_WORDS)};$('storyStart').textContent=pick(STORY_START);anim($('storyStartBox'),'pop');storyTurn()}
+function storyNew(){story={order:shuffle(players),i:0,deck:shuffle(STORY_WORDS)};$('storyStart').textContent=pick(STORY_START);anim($('storyStartBox'),'pop');storyTurn()}
 $('startStory').onclick=()=>{storyNew();go('s-story')};
 $('storyNext').onclick=()=>{story.i++;SFX.whoosh();storyTurn()};
 $('storyNew').onclick=storyNew;
@@ -3730,7 +3716,7 @@ function renderLTimes(){$('lettersTimes').innerHTML=[[60,'1 min'],[90,'1.5 min']
 renderLTimes();
 const lettersTimer=new Timer('lettersTimer',()=>lettersScore(),'s-letters');
 function lettersRound(){
-  countRound();let pool=LETTERS.filter(l=>!lt.used.includes(l));if(!pool.length){lt.used=[];pool=LETTERS}
+  let pool=LETTERS.filter(l=>!lt.used.includes(l));if(!pool.length){lt.used=[];pool=LETTERS}
   const L=pick(pool);lt.used.push(L);$('lettersLetter').textContent=L;go('s-letters');anim($('lettersLetter'),'pop');SFX.reveal();lettersTimer.start(lt.secs)}
 $('lettersStart').onclick=()=>{lt.totals={};lt.round=0;lt.used=[];lettersRound()};
 $('lettersStop').onclick=()=>{lettersTimer.stop();SFX.end();buzz(300);lettersScore()};
