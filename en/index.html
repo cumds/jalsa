@@ -2593,7 +2593,7 @@ var qrcode = function() {
 </svg>
     <div class="logo">الجلسة</div>
     <div class="tag">Party games for your gathering… on one phone</div>
-    <div class="feat"><span>🕵️ The Spy</span><span>🤐 Taboo</span><span>🎨 Draw It</span><span>☕ Who Pours?</span></div>
+    <div class="feat"><span>🕵️ The Spy</span><span>🤐 Forbidden Words</span><span>🎨 Draw It</span><span>☕ Who Pours?</span></div>
     <div class="tapgo">Tap to start the night</div>
   </div>
   <div class="sadu s-bot"></div>
@@ -2660,7 +2660,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>Let's play</button>
-    <p class="count" style="opacity:.6">Version 12 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
+    <p class="count" style="opacity:.6">Version 13 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
   </section>
 
   <!-- القائمة -->
@@ -2683,7 +2683,7 @@ var qrcode = function() {
       <button class="mode" data-go="s-lettersSetup"><div class="ic">✏️</div><div><b>Name · Animal · Thing</b><span>A letter, a timer, pen and paper</span></div></button>
     </div>
     <div class="grid tabp" id="g-team">
-      <button class="mode" data-team="taboo"><div class="ic">🤐</div><div><b>Taboo</b><span>Explain the word without the forbidden ones</span></div></button>
+      <button class="mode" data-team="taboo"><div class="ic">🤐</div><div><b>Forbidden Words</b><span>Explain the word without the forbidden ones</span></div></button>
       <button class="mode" data-team="act"><div class="ic">🎭</div><div><b>Charades</b><span>Act it out silently, your team guesses</span></div></button>
       <button class="mode" data-team="quiz"><div class="ic">🏆</div><div><b>Team Quiz</b><span>Questions about Saudi Arabia</span></div></button>
     </div>
@@ -3532,7 +3532,7 @@ $('tlSkip').onclick=tlTopic;
 const TEAM_NAMES=['Falcons','Wolves'];
 let teamGame='taboo', teams=[[],[]], match=null, roundsPer=store.get('jalsa_rounds',3);
 const TG={
-  taboo:{title:'Taboo',verb:'explains',secs:60,hint:'Explain the word to your team without saying it or any forbidden word. The other team is watching!'},
+  taboo:{title:'Forbidden Words',verb:'explains',secs:60,hint:'Explain the word to your team without saying it or any forbidden word. The other team is watching!'},
   act:{title:'Charades',verb:'acts',secs:60,hint:'Act it out without sounds or words — your team guesses. Pointing is fine, talking is not!'},
   quiz:{title:'Team Quiz',verb:'answers',secs:0,hint:'Teams take turns answering. Discuss, answer — each correct answer is a point.'}
 };
@@ -3784,7 +3784,7 @@ $('bReset').onclick=()=>modal('Start a new game from zero?',()=>{bal={h:[]};rend
 document.querySelector('[data-go="s-baloot"]').addEventListener('click',renderBal);
 
 // ================= المشاركة =================
-const SHARE_MSG=`Try "Jalsa" 🎮🔥 party games on one phone: The Spy, Who's Most Likely, Taboo, Draw It and more 👇\n${GAME_URL}`;
+const SHARE_MSG=`Try "Jalsa" 🎮🔥 party games on one phone: The Spy, Who's Most Likely, Forbidden Words, Draw It and more 👇\n${GAME_URL}`;
 $('toShare').onclick=()=>{
   $('shareUrl').textContent=GAME_URL.replace('https://','');
   $('waLink').href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG);
