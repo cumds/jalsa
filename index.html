@@ -2328,6 +2328,9 @@ var qrcode = function() {
     --bg:#1a1410; --card:#271e17; --card2:#33271d; --line:#4a3a2b;
     --text:#f6ece0; --muted:#bfa98f; --gold:#e8b04b; --gold2:#f3c86e;
     --red:#e2674f; --green:#6cbf84; --blue:#6aa8d8; --radius:20px;
+    --red-btn:#c4513b; --field:#8a7560; --ring:var(--text);
+    --on-gold:#2a1c0c; --on-green:#10281a; --on-red:#fff;
+    --soft:#4a3a2b; --soft-ink:var(--muted); --soft-ink2:var(--text);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;min-height:100%}
@@ -2340,25 +2343,26 @@ var qrcode = function() {
   h1{font-size:44px;font-weight:800;margin:8px 0 0;text-align:center;color:var(--gold)}
   .sub{text-align:center;color:var(--muted);margin:4px 0 24px;font-size:17px}
   h2{font-size:26px;font-weight:800;margin:4px 0 16px}
-  h3{font-size:19px;font-weight:700;margin:0 0 10px}
+  h3,.h3{font-size:19px;font-weight:700;margin:0 0 10px}
+  h2.h3{font-family:inherit;word-spacing:normal}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
   .row{display:flex;gap:10px;align-items:center}
   .row>.btn{flex:1}
-  input[type=text]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);color:var(--text);
+  input[type=text]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--field);color:var(--text);
     font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;outline:none}
   input[type=text]:focus{border-color:var(--gold)}
   button{font:inherit;cursor:pointer;border:none;border-radius:16px;font-weight:700}
-  .btn{display:block;width:100%;padding:17px;font-size:20px;background:var(--gold);color:#2a1c0c;margin-top:12px;transition:transform .1s}
+  .btn{display:block;width:100%;padding:17px;font-size:20px;background:var(--gold);color:var(--on-gold);margin-top:12px;transition:transform .1s}
   .btn:active{transform:scale(.97)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn.red{background:var(--red);color:#fff}
-  .btn.green{background:var(--green);color:#10281a}
+  .btn.red{background:var(--red-btn);color:var(--on-red)}
+  .btn.green{background:var(--green);color:var(--on-green)}
   .btn.small{padding:12px;font-size:17px}
-  .btn:disabled{opacity:.4}
-  .add{background:var(--gold);color:#2a1c0c;padding:14px 18px;font-size:18px}
+  .btn:disabled{background:var(--card2);color:var(--muted);border:1px dashed var(--field);cursor:not-allowed}
+  .add{background:var(--gold);color:var(--on-gold);padding:14px 18px;font-size:18px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:8px;font-size:17px}
-  .chip button{background:#4a3a2b;color:var(--muted);width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
+  .chip button{background:var(--soft);color:var(--soft-ink);width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
   .hint{color:var(--muted);font-size:15px;margin-top:10px;line-height:1.6}
   .modes{display:grid;gap:10px}
   .mode{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;color:var(--text);display:flex;gap:14px;align-items:center;width:100%}
@@ -2372,8 +2376,8 @@ var qrcode = function() {
   .back{background:none;color:var(--muted);font-size:16px;padding:6px 0;margin-bottom:6px}
   .cats{display:flex;flex-wrap:wrap;gap:8px}
   .cat{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:999px;font-size:17px;font-weight:500}
-  .cat.sel{background:var(--gold);color:#2a1c0c;border-color:var(--gold)}
-  .cat:disabled{opacity:.35}
+  .cat.sel{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+  .cat:disabled{opacity:.55;color:var(--muted);border-style:dashed;cursor:not-allowed}
   .big{min-height:48vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
     background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 20px}
   .big .lbl{color:var(--muted);font-size:18px;line-height:1.6}
@@ -2390,9 +2394,9 @@ var qrcode = function() {
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .opts.one{grid-template-columns:1fr}
   .opt{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:14px;font-size:18px;border-radius:14px;line-height:1.4}
-  .opt.right{background:var(--green);color:#10281a;border-color:var(--green)}
-  .opt.wrong{background:var(--red);color:#fff;border-color:var(--red)}
-  .opt.picked{background:var(--gold);color:#2a1c0c;border-color:var(--gold)}
+  .opt.right{background:var(--green);color:var(--on-green);border-color:var(--green)}
+  .opt.wrong{background:var(--red-btn);color:var(--on-red);border-color:var(--red-btn)}
+  .opt.picked{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
   .scores{display:grid;gap:8px}
   .score{display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:10px 14px;border-radius:12px;font-size:17px}
   .score b{color:var(--gold)}
@@ -2410,7 +2414,7 @@ var qrcode = function() {
   .tscore .on{text-decoration:underline;text-underline-offset:6px}
   .list{display:grid;gap:8px;margin-top:12px}
   .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:10px 14px;font-size:16px}
-  .item button{background:#4a3a2b;color:var(--muted);width:28px;height:28px;border-radius:50%;flex-shrink:0}
+  .item button{background:var(--soft);color:var(--soft-ink);width:28px;height:28px;border-radius:50%;flex-shrink:0}
   .medal{font-size:22px;margin-left:8px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
   .modal.on{display:flex}
@@ -2430,7 +2434,7 @@ var qrcode = function() {
   #wheel{width:100%;aspect-ratio:1;display:block}
   .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:34px;color:var(--text);z-index:2;text-shadow:0 2px 6px #000}
   .step{display:flex;align-items:center;gap:8px}
-  .step button{width:38px;height:38px;border-radius:50%;background:#4a3a2b;color:var(--text);font-size:20px}
+  .step button{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--soft-ink2);font-size:20px}
   .step b{min-width:44px;text-align:center}
   .out{opacity:.4;text-decoration:line-through}
   .quit{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:5;background:var(--card);border:1px solid var(--line);
@@ -2441,9 +2445,8 @@ var qrcode = function() {
   @keyframes up{to{transform:translateY(-80px);opacity:0}}
 
   /* ===== الوضع النهاري ===== */
-  html[data-theme=light]{--bg:#f7f0e4;--card:#fffaf1;--card2:#f1e6d4;--line:#e3d2b8;--text:#2a1c0c;--muted:#7d6548;--gold:#d99a2b;--gold2:#a86c0c;--red:#d4553d;--green:#4fa66b;--blue:#3f86c0}
+  html[data-theme=light]{--bg:#f7f0e4;--card:#fffaf1;--card2:#f1e6d4;--line:#e3d2b8;--text:#2a1c0c;--muted:#7d6548;--gold:#d99a2b;--gold2:#a86c0c;--red:#d4553d;--green:#4fa66b;--blue:#3f86c0;--field:var(--muted);--soft:#e8d9c2;--soft-ink:#5a4630;--soft-ink2:#5a4630}
   html[data-theme=light] body{background-image:radial-gradient(circle at 50% -10%,#f1dcb6 0%,transparent 55%)}
-  html[data-theme=light] .chip button,html[data-theme=light] .item button,html[data-theme=light] .step button{background:#e8d9c2;color:#5a4630}
   html[data-theme=light] .taboo div{color:#b2402b;background:rgba(212,85,61,.12)}
   html[data-theme=light] .fc-front{background:linear-gradient(160deg,#fff4e0,#f3e3c8)}
   html[data-theme=light] .glow .name{background-image:linear-gradient(100deg,#a86c0c,#e8b04b,#a86c0c)}
@@ -2491,7 +2494,7 @@ var qrcode = function() {
   .feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
   .feat span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;opacity:0;animation:rise .5s both}
   .feat span:nth-child(1){animation-delay:1.1s}.feat span:nth-child(2){animation-delay:1.2s}.feat span:nth-child(3){animation-delay:1.3s}.feat span:nth-child(4){animation-delay:1.4s}
-  .tapgo{margin:30px auto 0;display:inline-block;background:var(--gold);color:#2a1c0c;font-weight:800;font-size:20px;padding:15px 34px;border-radius:999px;
+  .tapgo{margin:30px auto 0;display:inline-block;background:var(--gold);color:var(--on-gold);font-weight:800;font-size:20px;padding:15px 34px;border-radius:999px;
     box-shadow:0 0 0 0 rgba(232,176,75,.6);animation:rise .6s 1.6s both, pulse 1.8s 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,176,75,.55)}70%{box-shadow:0 0 0 18px rgba(232,176,75,0)}100%{box-shadow:0 0 0 0 rgba(232,176,75,0)}}
   .stars{position:absolute;inset:0;pointer-events:none;opacity:.7;
@@ -2505,7 +2508,7 @@ var qrcode = function() {
   /* ===== القائمة ===== */
   .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:4}
   .tab{flex:1;background:none;color:var(--muted);padding:11px 6px;border-radius:999px;font-size:17px;font-weight:600}
-  .tab.on{background:var(--gold);color:#2a1c0c}
+  .tab.on{background:var(--gold);color:var(--on-gold)}
   .tabp{display:none}.tabp.on{display:grid}
   .grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .grid .mode{flex-direction:column;text-align:center;align-items:center;gap:8px;padding:16px 10px 14px;border-top:3px solid var(--c,var(--gold));
@@ -2542,7 +2545,7 @@ var qrcode = function() {
   #mqBoard .dot{fill:var(--muted)}
   #mqBoard .hit{fill:transparent;cursor:pointer}
   #mqBoard .tg{fill:var(--green);opacity:.55;animation:pulseS 1.2s infinite;transform-box:fill-box;transform-origin:center}
-  #mqBoard .p0{fill:var(--gold);stroke:#2a1c0c;stroke-width:4}
+  #mqBoard .p0{fill:var(--gold);stroke:var(--on-gold);stroke-width:4}
   #mqBoard .p1{fill:var(--blue);stroke:#0c1d2a;stroke-width:4}
   #mqBoard .sel{stroke:var(--text);stroke-width:9}
   #mqBoard .rmv{stroke:var(--red);stroke-width:9;stroke-dasharray:14 9;animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
@@ -2556,12 +2559,20 @@ var qrcode = function() {
   @keyframes spin{to{transform:rotate(360deg)}}
   .crown{font-size:54px;line-height:1;animation:pop .6s .15s both}
   .glow .name{font-size:50px;background:linear-gradient(100deg,#e8b04b,#fff3d6,#e8b04b);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+  /* ===== الوصول: حلقة التركيز وتقليل الحركة ===== */
+  :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+  input[type=text]:focus-visible{outline-offset:1px}
+  #mqBoard :focus-visible{outline:none;stroke:var(--ring);stroke-width:9}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .dallah .steam path{opacity:.5}
+  }
 </style>
 </head>
 <body>
 <div class="tools"><button class="sound" id="snd" aria-label="الصوت" data-silent="1">🔊</button><button class="sound" id="thm" aria-label="الوضع النهاري">☀️</button><button class="sound lng" id="lng" aria-label="English">EN</button></div>
 <button class="quit" id="quit" aria-label="خروج">✕ خروج</button>
-<canvas id="fx"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="splash" role="button" aria-label="ابدأ">
   <div class="stars"></div>
   <div class="sadu s-top"></div>
@@ -2672,7 +2683,7 @@ var qrcode = function() {
     <p class="sub">ألعاب للاستراحة على جوال واحد</p>
     <div class="sadu thin"></div>
     <div class="card">
-      <h3>مين معك؟</h3>
+      <h2 class="h3">مين معك؟</h2>
       <form class="row" id="addForm">
         <input type="text" id="nameIn" placeholder="اكتب اسم اللاعب" maxlength="16" autocomplete="off">
         <button class="add" type="submit">أضف</button>
@@ -2681,7 +2692,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>يلا نلعب</button>
-    <p class="count" style="opacity:.6">نسخة ١٤ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
+    <p class="count" style="opacity:.6">نسخة ١٥ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
   </section>
 
   <!-- القائمة -->
@@ -2923,7 +2934,7 @@ var qrcode = function() {
   <section class="screen" id="s-draw">
     <div class="bar"><div class="timer mini" id="drawTimer"></div>
       <div class="row" style="gap:6px" id="pens"></div></div>
-    <canvas id="pad"></canvas>
+    <canvas id="pad" role="img" aria-label="لوحة الرسم"></canvas>
     <div class="row" style="margin-top:4px">
       <button class="btn green" id="drawGot">أحد خمّنها ✓</button>
       <button class="btn ghost" id="drawGive">ما أحد عرفها</button>
@@ -3016,7 +3027,7 @@ var qrcode = function() {
     <div class="cats" id="wheelQs" style="margin-bottom:12px"></div>
     <div style="position:relative">
       <div class="pointer">▼</div>
-      <canvas id="wheel"></canvas>
+      <canvas id="wheel" role="img" aria-label="عجلة الحظ"></canvas>
     </div>
     <div class="live" id="wheelRes" style="display:block;min-height:34px;font-size:24px"></div>
     <button class="btn" id="spin">دوّر 🎡</button>
@@ -3050,7 +3061,7 @@ var qrcode = function() {
     <h2>شارك اللعبة</h2>
     <div class="card" style="text-align:center">
       <p class="hint" style="margin-top:0">خلّ اللي معك يصوّر الباركود بكاميرا جواله</p>
-      <canvas id="qr" style="background:#fff;border-radius:16px;padding:12px;width:220px;height:220px"></canvas>
+      <canvas id="qr" role="img" aria-label="رمز QR لرابط اللعبة" style="background:#fff;border-radius:16px;padding:12px;width:220px;height:220px"></canvas>
       <div style="direction:ltr;margin-top:10px;font-weight:700" id="shareUrl"></div>
     </div>
     <a class="btn green" id="waLink" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">أرسلها في الواتساب</a>
@@ -3328,6 +3339,7 @@ const fx=$('fx'),fctx=fx.getContext('2d');let parts=[],fxOn=false;
 function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}
 addEventListener('resize',sizeFx);sizeFx();
 function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const cols=['#e8b04b','#f3c86e','#6cbf84','#e2674f','#6aa8d8','#f6ece0'],W=fx.width,dp=devicePixelRatio;
   for(let i=0;i<140;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:fx.height*.35,vx:(Math.random()-.5)*16*dp,
     vy:(-Math.random()*14-6)*dp,s:(Math.random()*6+5)*dp,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:0});
