@@ -2528,6 +2528,27 @@ var qrcode = function() {
   .hold{font-size:64px;animation:pulseS 1.4s infinite}
   @keyframes pulseS{50%{transform:scale(1.15)}}
 
+  /* ===== المقطار ===== */
+  .mqsc>div{flex:1;padding:6px 4px;border-radius:14px;transition:background .2s}
+  .mqsc>div.on{background:var(--card2);text-decoration:none;box-shadow:inset 0 -3px 0 currentColor}
+  .mqsc b{font-size:22px;font-family:'Reem Kufi','Tajawal',sans-serif}
+  .mqsc span{display:block;color:var(--muted);font-size:14px}
+  .mqsc .pc{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-inline-end:6px}
+  .mqstat{text-align:center;font-size:18px;font-weight:700;min-height:32px;margin-bottom:10px}
+  .mqstat.rm{color:var(--red)}
+  .mqcard{padding:10px}
+  #mqBoard{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  #mqBoard .ln{stroke:var(--muted);stroke-width:7;fill:none;stroke-linecap:round;opacity:.75}
+  #mqBoard .dot{fill:var(--muted)}
+  #mqBoard .hit{fill:transparent;cursor:pointer}
+  #mqBoard .tg{fill:var(--green);opacity:.55;animation:pulseS 1.2s infinite;transform-box:fill-box;transform-origin:center}
+  #mqBoard .p0{fill:var(--gold);stroke:#2a1c0c;stroke-width:4}
+  #mqBoard .p1{fill:var(--blue);stroke:#0c1d2a;stroke-width:4}
+  #mqBoard .sel{stroke:var(--text);stroke-width:9}
+  #mqBoard .rmv{stroke:var(--red);stroke-width:9;stroke-dasharray:14 9;animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+  #mqBoard .new{animation:pop .3s both;transform-box:fill-box;transform-origin:center}
+  #mqBoard .mill{stroke:var(--gold2);stroke-width:12;opacity:.9;stroke-linecap:round}
+
   /* ===== شاشات الفوز ===== */
   .glow{position:relative;overflow:hidden}
   .glow::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(232,176,75,.13) 0 9deg,transparent 9deg 18deg);animation:spin 14s linear infinite;z-index:0}
@@ -2660,7 +2681,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>يلا نلعب</button>
-    <p class="count" style="opacity:.6">نسخة ١٣ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
+    <p class="count" style="opacity:.6">نسخة ١٤ · <a href="https://cumds.github.io/jalsa/privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
   </section>
 
   <!-- القائمة -->
@@ -2686,6 +2707,7 @@ var qrcode = function() {
       <button class="mode" data-team="taboo"><div class="ic">🤐</div><div><b>ولا كلمة</b><span>اشرح الكلمة بدون الكلمات الممنوعة</span></div></button>
       <button class="mode" data-team="act"><div class="ic">🎭</div><div><b>مثّلها</b><span>مثّل بدون صوت، وفريقك يخمّن</span></div></button>
       <button class="mode" data-team="quiz"><div class="ic">🏆</div><div><b>تحدي الفرق</b><span>أسئلة عن السعودية، مين يعرف أكثر؟</span></div></button>
+      <button class="mode" id="startMq"><div class="ic">⚫</div><div><b>المقطار</b><span>أم تسع: واحد ضد واحد، صفّ ثلاث وشِل قطعة</span></div></button>
     </div>
     <div class="grid tabp" id="g-tools">
       <button class="mode" id="toWheel"><div class="ic">☕</div><b>مين يصب القهوة؟</b><span>عجلة تختار واحد عشوائي</span></button>
@@ -2965,6 +2987,22 @@ var qrcode = function() {
     <button class="btn ghost" id="lettersEnd">انهِ اللعبة وأعلن الفايز</button>
   </section>
 
+  <!-- المقطار -->
+  <section class="screen" id="s-mqSetup">
+    <button class="back" data-go="s-modes">→ الألعاب</button>
+    <h2>المقطار (أم تسع)</h2>
+    <div class="card"><h3>مين يلعب؟ اختاروا اثنين</h3><div class="cats" id="mqWho"></div></div>
+    <div class="card"><h3>الطيران</h3><div class="cats" id="mqFly"><button class="cat" data-f="0">بدون طيران</button><button class="cat" data-f="1">مع الطيران</button></div>
+      <div class="hint">«مع الطيران»: اللي باقي له ٣ قطع يقدر ينقل قطعته لأي نقطة فاضية. قاعدة معروفة في نسخ كثيرة، وفعّلوها إذا تلعبونها كذا.</div></div>
+    <div class="card hint" style="margin-top:0">كل لاعب عنده ٩ قطع. بالدور كل واحد يحط قطعة على نقطة فاضية لين تخلص القطع، وبعدها تحرّكون قطعة وحدة بالدور لنقطة جنبها على الخط. إذا صفّيت ثلاث قطع على خط واحد (مقطار) تشيل قطعة من خصمك. تفوز إذا صار عند خصمك أقل من ٣ قطع، أو حاصرته وما عنده حركة.</div>
+    <button class="btn" id="mqStart">ابدأ</button>
+  </section>
+  <section class="screen" id="s-mq">
+    <div class="tscore mqsc" id="mqSc"></div>
+    <div class="mqstat" id="mqStat"></div>
+    <div class="card mqcard"><svg id="mqBoard" viewBox="0 0 700 700" aria-label="المقطار (أم تسع)"></svg></div>
+    <button class="btn ghost small" id="mqUndo">تراجع</button>
+  </section>
   <!-- فوز عام -->
   <section class="screen" id="s-win">
     <div class="big glow" id="winBox" style="min-height:40vh"></div>
@@ -3310,7 +3348,7 @@ let current='s-home';
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');current=id;window.scrollTo(0,0);
   TIMERS.forEach(t=>{if(t.screen!==id)t.stop()});
   $('quit').classList.toggle('on',IN_GAME.includes(id))}
-const IN_GAME=['s-pass','s-word','s-talk','s-vote','s-turn','s-play','s-turnEnd','s-quiz','s-race','s-drawPass','s-drawWord','s-draw','s-drawWho','s-letters','s-lettersScore','s-lettersTotal'];
+const IN_GAME=['s-pass','s-word','s-talk','s-vote','s-turn','s-play','s-turnEnd','s-quiz','s-race','s-drawPass','s-drawWord','s-draw','s-drawWho','s-letters','s-lettersScore','s-lettersTotal','s-mq'];
 let pausedTimer=null;
 $('quit').onclick=()=>{
   pausedTimer=TIMERS.find(t=>t.running)||null; if(pausedTimer)pausedTimer.stop();
@@ -3795,6 +3833,81 @@ $('toShare').onclick=()=>{
     for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(k*sz,r*sz,sz,sz)}catch(e){$('qr').style.display='none'}
   go('s-share')};
 $('copyLink').onclick=()=>{try{navigator.clipboard.writeText(GAME_URL).then(()=>modal('انسخ الرابط ✓'),()=>modal(GAME_URL))}catch(e){modal(GAME_URL)}};
+
+// ================= المقطار (أم تسع) =================
+const MQ_T={place:'حط قطعة',move:'حرّك قطعة',pick:'اختر قطعة وحرّكها',fly:'طِر بقطعة لأي مكان',remove:'مقطار! شِل قطعة من خصمك',turn:n=>`دور ${n}`,hand:n=>`بيده ${ar(n)}`,board:n=>`باللوحة ${ar(n)}`,winT:'فاز في المقطار',fewer:n=>`${n} باقي له قطعتين بس`,blocked:n=>`${n} محاصر وما عنده حركة`,need2:'اختاروا لاعبين اثنين',noMove:'هالقطعة ما تقدر تتحرك',protect:'هالقطعة في مقطار، اختر غيرها'};
+const MQ_PT=[[0,0],[3,0],[6,0],[6,3],[6,6],[3,6],[0,6],[0,3],[1,1],[3,1],[5,1],[5,3],[5,5],[3,5],[1,5],[1,3],[2,2],[3,2],[4,2],[4,3],[4,4],[3,4],[2,4],[2,3]];
+const MQ_ADJ=MQ_PT.map(()=>[]),MQ_MILLS=[];
+for(let r=0;r<3;r++)for(let k=0;k<8;k++){const a=r*8+k,b=r*8+(k+1)%8;MQ_ADJ[a].push(b);MQ_ADJ[b].push(a);
+  if(k%2===0)MQ_MILLS.push([a,r*8+k+1,r*8+(k+2)%8]);
+  if(k%2===1&&r<2){MQ_ADJ[a].push(a+8);MQ_ADJ[a+8].push(a)}}
+[1,3,5,7].forEach(k=>MQ_MILLS.push([k,k+8,k+16]));
+let mqSel=store.get('jalsa_mq_who',[]),mqFly=store.get('jalsa_mq_fly',0),mq=null,mqHist=[],mqStarter=0,mqLast=-1,mqMill=null;
+function mqRenderSetup(){
+  mqSel=mqSel.filter(n=>players.includes(n));
+  for(const p of players){if(mqSel.length>=2)break;if(!mqSel.includes(p))mqSel.push(p)}
+  $('mqWho').innerHTML=players.map(p=>`<button class="cat${mqSel.includes(p)?' sel':''}" data-n="${esc(p)}">${esc(p)}</button>`).join('');
+  $('mqWho').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const n=players.find(p=>esc(p)===b.dataset.n);
+    if(mqSel.includes(n))mqSel=mqSel.filter(x=>x!==n);else{mqSel.push(n);if(mqSel.length>2)mqSel.shift()}mqRenderSetup()});
+  $('mqFly').querySelectorAll('.cat').forEach(b=>{b.classList.toggle('sel',+b.dataset.f===mqFly);b.onclick=()=>{mqFly=+b.dataset.f;store.set('jalsa_mq_fly',mqFly);mqRenderSetup()}});
+}
+const mqCount=p=>mq.b.filter(x=>x===p).length;
+const mqInMill=(i,p)=>MQ_MILLS.some(m=>m.includes(i)&&m.every(j=>mq.b[j]===p));
+function mqCanFly(p){return mq.fly&&mq.hand[p]===0&&mqCount(p)===3}
+function mqTargets(i){const p=mq.b[i];if(mqCanFly(p))return mq.b.map((x,j)=>x<0?j:-1).filter(j=>j>=0);return MQ_ADJ[i].filter(j=>mq.b[j]<0)}
+function mqRemovable(i){const o=mq.b[i];if(o<0||o===mq.turn)return false;
+  return !mqInMill(i,o)||mq.b.every((x,j)=>x!==o||mqInMill(j,o))}
+function mqHasMove(p){if(mq.hand[p]>0)return true;return mq.b.some((x,i)=>x===p&&mqTargets(i).length)}
+function mqStart(){
+  if(mqSel.length<2){modal(MQ_T.need2);return}
+  store.set('jalsa_mq_who',mqSel);
+  mq={names:[...mqSel],b:Array(24).fill(-1),hand:[9,9],turn:mqStarter,rm:false,sel:-1,fly:!!mqFly};
+  mqHist=[];mqLast=-1;mqMill=null;go('s-mq');mqDraw();
+}
+function mqSnap(){mqHist.push(JSON.stringify(mq));if(mqHist.length>60)mqHist.shift()}
+function mqDraw(){
+  const P=i=>[50+MQ_PT[i][0]*100,50+MQ_PT[i][1]*100];let h='';
+  [[0,0,600],[100,100,400],[200,200,200]].forEach(([x,y,w])=>h+=`<rect class="ln" x="${x+50}" y="${y+50}" width="${w}" height="${w}"/>`);
+  [[1,17],[3,19],[5,21],[7,23]].forEach(([a,b])=>{const[x1,y1]=P(a),[x2,y2]=P(b);h+=`<line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
+  if(mqMill){const[x1,y1]=P(mqMill[0]),[x2,y2]=P(mqMill[2]);h+=`<line class="mill" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+  const tg=mq.sel>=0?mqTargets(mq.sel):[];
+  mq.b.forEach((v,i)=>{const[x,y]=P(i);
+    if(v<0)h+=tg.includes(i)?`<circle class="tg" cx="${x}" cy="${y}" r="20"/>`:`<circle class="dot" cx="${x}" cy="${y}" r="10"/>`;
+    else{const c=['p'+v];if(i===mq.sel)c.push('sel');if(mq.rm&&mqRemovable(i))c.push('rmv');if(i===mqLast)c.push('new');
+      h+=`<circle class="${c.join(' ')}" cx="${x}" cy="${y}" r="33"/>`}
+    h+=`<circle class="hit" data-i="${i}" cx="${x}" cy="${y}" r="48"/>`});
+  $('mqBoard').innerHTML=h;
+  $('mqSc').innerHTML=[0,1].map(p=>`<div class="c${p}${mq.turn===p?' on':''}"><b><span class="pc" style="display:inline-block;background:var(--${p?'blue':'gold'})"></span>${esc(mq.names[p])}</b><span>${MQ_T.hand(mq.hand[p])} · ${MQ_T.board(mqCount(p))}</span></div>`).join('');
+  const t=mq.turn,act=mq.rm?MQ_T.remove:mq.hand[t]>0?MQ_T.place:mqCanFly(t)?MQ_T.fly:mq.sel>=0?MQ_T.move:MQ_T.pick;
+  $('mqStat').textContent=`${MQ_T.turn(mq.names[t])}: ${act}`;$('mqStat').classList.toggle('rm',mq.rm);
+  $('mqUndo').disabled=!mqHist.length;$('mqUndo').style.opacity=mqHist.length?1:.4;
+}
+function mqAfter(i){
+  mqLast=i;const m=MQ_MILLS.find(m=>m.includes(i)&&m.every(j=>mq.b[j]===mq.turn));
+  if(m){mqMill=m;mq.rm=true;SFX.point();buzz(40);mqDraw();return}
+  mqEnd();
+}
+function mqEnd(){
+  mq.turn=1-mq.turn;mq.sel=-1;
+  const p=mq.turn,w=1-p;let why=null;
+  if(mqCount(p)+mq.hand[p]<3)why=MQ_T.fewer(esc(mq.names[p]));
+  else if(!mqHasMove(p))why=MQ_T.blocked(esc(mq.names[p]));
+  if(why){mq.over=true;mqDraw();award([mq.names[w]]);mqStarter=1-mqStarter;setTimeout(()=>winScreen(MQ_T.winT,mq.names[w],why,mqStart),500);return}
+  mqDraw();
+}
+function mqTap(i){
+  if(mq.over)return;const t=mq.turn,v=mq.b[i];
+  if(mq.rm){
+    if(!mqRemovable(i)){if(v>=0&&v!==t){SFX.bad();modal(MQ_T.protect)}return}
+    mqSnap();mq.b[i]=-1;mq.rm=false;mqMill=null;mqLast=-1;SFX.whoosh();buzz(30);mqEnd();return}
+  if(mq.hand[t]>0){if(v>=0)return;mqSnap();mq.b[i]=t;mq.hand[t]--;mqMill=null;tone(t?360:480,.08,'triangle',.14);mqAfter(i);return}
+  if(v===t){if(!mqTargets(i).length){SFX.bad();mq.sel=-1;mqDraw();return}mq.sel=mq.sel===i?-1:i;mqLast=-1;SFX.tap();mqDraw();return}
+  if(v<0&&mq.sel>=0&&mqTargets(mq.sel).includes(i)){mqSnap();mq.b[mq.sel]=-1;mq.b[i]=t;mq.sel=-1;mqMill=null;tone(t?360:480,.08,'triangle',.14);mqAfter(i)}
+}
+$('mqBoard').addEventListener('click',e=>{const h=e.target.closest('.hit');if(h&&mq)mqTap(+h.dataset.i)});
+$('mqUndo').onclick=()=>{if(!mqHist.length||mq.over)return;mq=JSON.parse(mqHist.pop());mqLast=-1;mqMill=null;mqDraw()};
+$('startMq').onclick=()=>{mqRenderSetup();go('s-mqSetup')};
+$('mqStart').onclick=mqStart;
 
 // ================= بطاقة الفائز =================
 let cardBlob=null;
