@@ -2692,7 +2692,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>Let's play</button>
-    <p class="count" style="opacity:.6">Version 15 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
+    <p class="count" style="opacity:.6">Version 16 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
   </section>
 
   <!-- القائمة -->
@@ -3012,7 +3012,7 @@ var qrcode = function() {
     <div class="tscore mqsc" id="mqSc"></div>
     <div class="mqstat" id="mqStat"></div>
     <div class="card mqcard"><svg id="mqBoard" viewBox="0 0 700 700" aria-label="Al-Miqtar (Nine Men's Morris)"></svg></div>
-    <button class="btn ghost small" id="mqUndo">Undo</button>
+    <div class="two"><button class="btn ghost small" id="mqUndo">Undo</button><button class="btn ghost small" id="mqTie">🤝 Draw</button></div>
   </section>
   <!-- فوز عام -->
   <section class="screen" id="s-win">
@@ -3204,7 +3204,17 @@ const TABOO = [
   ["Restaurant","Food","Order","Waiter"],["Moon","Night","Stars","Full"],["Television","Screen","Channel","Remote"],["Market","Buy","Shops","Sell"],
   ["Swimming pool","Swim","Water","Dive"],["Garden","Trees","Flowers","Play"],["Chef","Food","Kitchen","Cook"],["Police","Officer","Ticket","Law"],
   ["Camera","Photo","Picture","Snap"],["Watermelon","Red","Green","Fruit"],["Umbrella","Rain","Shade","Sun"],["Bird","Feathers","Fly","Sing"],
-  ["Incense","Oud","Smoke","Smell"],["Hotel","Room","Stay","Booking"],["Perfume","Smell","Spray","Bottle"],["Elevator","Floor","Stairs","Button"],["Glasses","Eyes","See","Lenses"]
+  ["Incense","Oud","Smoke","Smell"],["Hotel","Room","Stay","Booking"],["Perfume","Smell","Spray","Bottle"],["Elevator","Floor","Stairs","Button"],["Glasses","Eyes","See","Lenses"],
+  ["Baloot", "Cards", "Game", "Points"],["Shemagh", "Head", "Red", "Scarf"],["Desert trip", "Camping", "Sand", "Weekend"],["Mandi", "Rice", "Meat", "Smoke"],
+  ["Samosa", "Ramadan", "Fried", "Triangle"],["Luqaimat", "Sweet", "Dough", "Syrup"],["Palm tree", "Dates", "Tall", "Leaves"],["Metro", "Train", "Station", "Riyadh"],
+  ["Driving license", "Car", "Test", "Card"],["Speed camera", "Fine", "Fast", "Flash"],["Delivery", "Order", "Driver", "App"],["Snapchat", "Photo", "Filter", "Story"],
+  ["WhatsApp", "Message", "Group", "Chat"],["PlayStation", "Games", "Controller", "Console"],["Kunafa", "Cheese", "Dessert", "Syrup"],["Exam", "Question", "Grade", "Study"],
+  ["Vacation", "Holiday", "Work", "Rest"],["Salary", "Money", "Month", "Job"],["Pharmacy", "Medicine", "Sick", "Prescription"],["Snow", "Cold", "White", "Winter"],
+  ["Winter", "Cold", "Jacket", "Season"],["Lamp", "Light", "Electricity", "Bulb"],["Alarm clock", "Wake", "Sound", "Morning"],["Giraffe", "Neck", "Tall", "Animal"],
+  ["Lion", "King", "Jungle", "Roar"],["Elephant", "Trunk", "Big", "Ears"],["Cat", "Meow", "Pet", "Whiskers"],["Washing machine", "Clothes", "Laundry", "Water"],
+  ["Vacuum", "Clean", "Dust", "Floor"],["Mosque", "Prayer", "Imam", "Minaret"],["Gift", "Surprise", "Wrap", "Present"],["Birthday cake", "Candles", "Party", "Sweet"],
+  ["Pen", "Write", "Ink", "Paper"],["Sandstorm", "Dust", "Wind", "Desert"],["Grocery store", "Shop", "Buy", "Neighborhood"],["Teacup", "Tea", "Drink", "Saucer"],
+  ["Dallah", "Coffee", "Pour", "Pot"],["Farwa", "Wool", "Winter", "Warm"]
 ];
 
 const ACT = ["Cooking kabsa","Driving in traffic","Pouring coffee","Fishing","Playing cards","Changing a tire","Taking a selfie","Riding a camel","Sleeping at work",
@@ -3249,7 +3259,43 @@ const QUIZ = [
   ["Buraydah is famous for its festival of?","Dates",["Roses","Honey","Books"]],
   ["What is \"Mufattah\"?","A whole lamb on rice",["A date dessert","Stuffed bread","A soup"]],
   ["A dallah is used for?","Pouring coffee",["Cooking rice","Storing water","Incense"]],
-  ["A mabkhara is used for?","Oud and incense",["Coffee","Tea","Cooking"]]
+  ["A mabkhara is used for?","Oud and incense",["Coffee","Tea","Cooking"]],
+  ["Who founded the modern Kingdom of Saudi Arabia?", "King Abdulaziz Al Saud", ["King Faisal", "King Saud", "King Khalid"]],
+  ["In which year did King Abdulaziz recapture Riyadh?", "1902", ["1932", "1880", "1925"]],
+  ["In which year was the Kingdom unified under its current name?", "1932", ["1902", "1953", "1973"]],
+  ["The historic Masmak Fort is in?", "Riyadh", ["Jeddah", "Hail", "Taif"]],
+  ["The capital of Al-Qassim region?", "Buraidah", ["Unaizah", "Ar Rass", "Hail"]],
+  ["The seat of the Eastern Province emirate is in?", "Dammam", ["Khobar", "Al-Ahsa", "Jubail"]],
+  ["Saudi Aramco's headquarters is in?", "Dhahran", ["Riyadh", "Jeddah", "Jubail"]],
+  ["Which city is known as the summer capital?", "Taif", ["Dammam", "Jeddah", "Riyadh"]],
+  ["Al-Jouf region is famous for?", "Olives", ["Mangoes", "Roses", "Coffee beans"]],
+  ["Khawlani coffee is grown in which region?", "Jazan", ["Al-Qassim", "Al-Jouf", "Tabuk"]],
+  ["Jazan region is famous for which fruit?", "Mangoes", ["Apples", "Cherries", "Grapes"]],
+  ["The largest Saudi island in the Red Sea?", "Farasan", ["Tarout", "Tiran", "Umm Al-Qamari"]],
+  ["Tarout Island is in?", "The Arabian Gulf", ["The Red Sea", "The Arabian Sea", "The Gulf of Aqaba"]],
+  ["Yanbu is on the coast of?", "The Red Sea", ["The Arabian Gulf", "The Arabian Sea", "The Mediterranean"]],
+  ["The Aja and Salma mountains are in which region?", "Hail", ["Asir", "Makkah", "Al-Jouf"]],
+  ["The Cave of Hira is on which mountain?", "Jabal Al-Nour", ["Jabal Thawr", "Mount Uhud", "Jabal Al-Rahmah"]],
+  ["Mount Uhud is in which city?", "Madinah", ["Makkah", "Taif", "Tabuk"]],
+  ["The heritage village of Rijal Almaa is in which region?", "Asir", ["Jazan", "Al-Baha", "Najran"]],
+  ["AlUla has a famous rock called?", "Elephant Rock", ["Lion Rock", "Camel Rock", "Falcon Rock"]],
+  ["The high-speed train between Makkah and Madinah is called?", "Haramain Train", ["North Train", "Riyadh Metro", "East Train"]],
+  ["Kleija cookies are famous in which region?", "Al-Qassim", ["Jazan", "Asir", "Tabuk"]],
+  ["Areeka is a famous dish from which region?", "Asir", ["Al-Qassim", "Eastern Province", "Al-Jouf"]],
+  ["Jareesh is cooked from?", "Crushed wheat", ["Rice", "Lentils", "Corn"]],
+  ["Saudi coffee is usually served with?", "Dates", ["Bread", "Cheese", "Biscuits"]],
+  ["What is Sadu?", "Traditional Bedouin weaving", ["A type of coffee", "A folk dance", "A dish"]],
+  ["The classic colors of the shemagh?", "Red and white", ["Green and white", "Blue and white", "Yellow and white"]],
+  ["How many months in the Hijri year?", "12", ["10", "11", "13"]],
+  ["The first month of the Hijri year?", "Muharram", ["Ramadan", "Shawwal", "Safar"]],
+  ["Hajj takes place in which month?", "Dhu al-Hijjah", ["Ramadan", "Shawwal", "Muharram"]],
+  ["How many pillars of Islam are there?", "5", ["3", "4", "6"]],
+  ["Saudi Vision is tied to which year?", "2030", ["2020", "2025", "2040"]],
+  ["Saudi Arabia will host the FIFA World Cup in?", "2034", ["2030", "2026", "2038"]],
+  ["Saudi Arabia's first World Cup appearance was in?", "1994", ["1982", "1998", "2002"]],
+  ["Who scored Saudi Arabia's famous goal against Belgium at the 1994 World Cup?", "Saeed Al-Owairan", ["Majed Abdullah", "Sami Al-Jaber", "Yasser Al-Qahtani"]],
+  ["At which World Cup did Saudi Arabia beat Argentina?", "2022", ["2018", "1994", "2006"]],
+  ["Al-Ittihad club is from which city?", "Jeddah", ["Riyadh", "Dammam", "Madinah"]]
 ];
 
 // ================= أدوات =================
@@ -3916,6 +3962,7 @@ function mqTap(i){
 }
 $('mqBoard').addEventListener('click',e=>{const h=e.target.closest('.hit');if(h&&mq)mqTap(+h.dataset.i)});
 $('mqUndo').onclick=()=>{if(!mqHist.length||mq.over)return;mq=JSON.parse(mqHist.pop());mqLast=-1;mqMill=null;mqDraw()};
+$('mqTie').onclick=()=>{if(!mq||mq.over)return;modal('Do you both agree to a draw?',()=>{mq.over=true;mqStarter=1-mqStarter;$('winBox').innerHTML=`<div class="crown">🤝</div><div class="lbl">Al-Miqtar draw</div><div class="name">${esc(mq.names[0])} · ${esc(mq.names[1])}</div><div class="lbl">Nobody won. Another round?</div>`;winAgain=mqStart;SFX.reveal();go('s-win');anim($('winBox'),'pop')})};
 $('startMq').onclick=()=>{mqRenderSetup();go('s-mqSetup')};
 $('mqStart').onclick=mqStart;
 
