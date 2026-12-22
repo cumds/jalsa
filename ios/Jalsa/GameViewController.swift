@@ -1,10 +1,11 @@
+import Combine
 import UIKit
 import WebKit
 
 /// يعرض اللعبة من الملفات المرفقة داخل التطبيق، فتشتغل بدون نت.
 final class GameViewController: UIViewController {
     private var webView: WKWebView!
-    private var themeObservation: NSKeyValueObservation?
+    private var themeSubscription: AnyCancellable?
     private var isLightTheme = false
 
     // الصفحة نفسها تختار ألوانها، فلون نص شريط الحالة يتبع theme-color.
@@ -27,11 +28,12 @@ final class GameViewController: UIViewController {
         webView.uiDelegate = self
         // الصفحة تحسب مساحة النوتش بنفسها عن طريق safe-area-inset.
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.isOpaque = false
         view.addSubview(webView)
 
         apply(themeColor: UIColor(named: "LaunchBackground"))
-        themeObservation = webView.observe(\.themeColor) { [weak self] webView, _ in
-            self?.apply(themeColor: webView.themeColor)
+        themeSubscription = webView.publisher(for: \.themeColor).sink { [weak self] color in
+            self?.apply(themeColor: color)
         }
 
         webView.load(URLRequest(url: BundledSiteHandler.home))
@@ -47,13 +49,12 @@ final class GameViewController: UIViewController {
         // أثناء التنقل بين اللغتين ترجع القيمة nil، فنبقى على آخر لون.
         guard let themeColor else { return }
         view.backgroundColor = themeColor
-        webView.isOpaque = false
         webView.backgroundColor = themeColor
         webView.underPageBackgroundColor = themeColor
 
-        var white: CGFloat = 0
-        themeColor.getWhite(&white, alpha: nil)
-        isLightTheme = white > 0.5
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0
+        themeColor.getRed(&red, green: &green, blue: &blue, alpha: nil)
+        isLightTheme = (red + green + blue) / 3 > 0.5
         setNeedsStatusBarAppearanceUpdate()
     }
 
@@ -73,16 +74,13 @@ final class GameViewController: UIViewController {
 }
 
 extension GameViewController: WKNavigationDelegate, WKUIDelegate {
-    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
-                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        guard let url = action.request.url, let scheme = url.scheme,
-              ["http", "https"].contains(scheme) else {
-            decisionHandler(.allow)
-            return
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let url = action.request.url, let scheme = url.scheme, ["http", "https"].contains(scheme) else {
+            return .allow
         }
         // الروابط الخارجية (واتساب، سياسة الخصوصية) تفتح برا اللعبة.
-        UIApplication.shared.open(url)
-        decisionHandler(.cancel)
+        _ = await UIApplication.shared.open(url)
+        return .cancel
     }
 
     // إذا أغلق iOS صفحة اللعبة بسبب الذاكرة، نرجّعها بدل شاشة فاضية.

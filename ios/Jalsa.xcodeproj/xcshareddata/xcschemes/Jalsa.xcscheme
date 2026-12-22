@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0CD6FD95B5C19950A058B158"
+               BlueprintIdentifier = "D50584568B8604E41582D4D5"
                BuildableName = "Jalsa.app"
                BlueprintName = "Jalsa"
                ReferencedContainer = "container:Jalsa.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CD6FD95B5C19950A058B158"
+            BlueprintIdentifier = "D50584568B8604E41582D4D5"
             BuildableName = "Jalsa.app"
             BlueprintName = "Jalsa"
             ReferencedContainer = "container:Jalsa.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CD6FD95B5C19950A058B158"
+            BlueprintIdentifier = "D50584568B8604E41582D4D5"
             BuildableName = "Jalsa.app"
             BlueprintName = "Jalsa"
             ReferencedContainer = "container:Jalsa.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CD6FD95B5C19950A058B158"
+            BlueprintIdentifier = "D50584568B8604E41582D4D5"
             BuildableName = "Jalsa.app"
             BlueprintName = "Jalsa"
             ReferencedContainer = "container:Jalsa.xcodeproj">

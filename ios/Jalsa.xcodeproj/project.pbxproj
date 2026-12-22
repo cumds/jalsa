@@ -7,38 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0612BA35C482C6F57772EB0D /* BundledSiteHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6657CF75F6CB0BA0B1E91455 /* BundledSiteHandler.swift */; };
-		06BDACE8DEE7DCD328354446 /* HapticsHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AC1F315B2F70342AA84B87E /* HapticsHandler.swift */; };
-		097C15987B8D8D8FB87AE98F /* JalsaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E552CC36A35DB7FAF5A091C /* JalsaApp.swift */; };
-		2FB3BF2CD80C5187F8739F42 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 8853B81203F1E7140005E0D1 /* fonts */; };
-		89DBBA5D062F23855E130C06 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 6D1C75D27A7A8EE9606BEA03 /* index.html */; };
-		92935A817AB61B8E63B5048F /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 267E81456791D88A724C71F7 /* icons */; };
-		94833FD86D80228F4CC65547 /* en in Resources */ = {isa = PBXBuildFile; fileRef = E248BEE87520FFEFD143CC2C /* en */; };
-		9667350F3F6A832C1379E946 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 584365184E6D434645756B48 /* Assets.xcassets */; };
-		E5741B491444803619BB3396 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 92FC90BBED24F961736997F4 /* InfoPlist.strings */; };
-		E6D618F3ADF597C8834666B6 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885247478F61AB133BBFDC4B /* GameViewController.swift */; };
-		F8B4EFAFBB7BB526D57B5DF7 /* privacy.html in Resources */ = {isa = PBXBuildFile; fileRef = D719D2B4AB168C86BB92C265 /* privacy.html */; };
+		09C07C79AAFBEC5E41754197 /* en in Resources */ = {isa = PBXBuildFile; fileRef = 343AD9311646BD18E128CCB0 /* en */; };
+		0E4B5C3D2CBF031A070AC18C /* HapticsHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008289B43505FDE549444536 /* HapticsHandler.swift */; };
+		0F433A132176FE395A768E33 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = F1895D2BF2C68317FC86C6E8 /* index.html */; };
+		3E9A2E55507C38C2361B5B90 /* BundledSiteHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ECF7BC8C6FC0827BA7D6319 /* BundledSiteHandler.swift */; };
+		66EA25D4FCA4D7B9E1DB0DB8 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = B1B9925ED1C542AD4D78E1FF /* fonts */; };
+		9896C420A746C3164A1FB2A3 /* privacy.html in Resources */ = {isa = PBXBuildFile; fileRef = D596FECBB83E60532A82D7A4 /* privacy.html */; };
+		ABBF9336399CB2391556951D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A977DB47E8E35FDA859AFCA7 /* Assets.xcassets */; };
+		CE4BF7E499E360E084D1391D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BB6B960641EE7ED2F0144B /* AppDelegate.swift */; };
+		D473E14F6C3FB2A124D0B190 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9A2BD75AC7664389E17A9E /* GameViewController.swift */; };
+		DBC1DB44718EFE02320A201E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B1619F268DD6FEB8E0F00149 /* InfoPlist.strings */; };
+		E095C158281B56EA688CEFDA /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 4DACA8CF97DFE406EB8BEF56 /* icons */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0E552CC36A35DB7FAF5A091C /* JalsaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JalsaApp.swift; sourceTree = "<group>"; };
-		267E81456791D88A724C71F7 /* icons */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
-		584365184E6D434645756B48 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		6657CF75F6CB0BA0B1E91455 /* BundledSiteHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BundledSiteHandler.swift; sourceTree = "<group>"; };
-		66B10E7D676838955C257C25 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		67E0328B50B0BAD8879A751F /* Jalsa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jalsa.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		6AC1F315B2F70342AA84B87E /* HapticsHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HapticsHandler.swift; sourceTree = "<group>"; };
-		6D1C75D27A7A8EE9606BEA03 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; path = index.html; sourceTree = "<group>"; };
-		885247478F61AB133BBFDC4B /* GameViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
-		8853B81203F1E7140005E0D1 /* fonts */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
-		930FCE0F145A4F2B3BD9E66E /* ar */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		A74360A37E0C227E157F5449 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		D719D2B4AB168C86BB92C265 /* privacy.html */ = {isa = PBXFileReference; includeInIndex = 1; path = privacy.html; sourceTree = "<group>"; };
-		E248BEE87520FFEFD143CC2C /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = en; sourceTree = "<group>"; };
+		008289B43505FDE549444536 /* HapticsHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HapticsHandler.swift; sourceTree = "<group>"; };
+		14FD8F6EE491A99E5BAD20CC /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2ECF7BC8C6FC0827BA7D6319 /* BundledSiteHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BundledSiteHandler.swift; sourceTree = "<group>"; };
+		30E039A488E6318DB6C53B9B /* ar */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		343AD9311646BD18E128CCB0 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = en; sourceTree = "<group>"; };
+		4DACA8CF97DFE406EB8BEF56 /* icons */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
+		69BB6B960641EE7ED2F0144B /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9DD255E7B32809D639901E4B /* Jalsa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jalsa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A977DB47E8E35FDA859AFCA7 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1B9925ED1C542AD4D78E1FF /* fonts */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
+		BB9A2BD75AC7664389E17A9E /* GameViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		CF2D16CE027536FD891FB989 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D596FECBB83E60532A82D7A4 /* privacy.html */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.html; path = privacy.html; sourceTree = "<group>"; };
+		F1895D2BF2C68317FC86C6E8 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		08510A1532329848C8613251 /* Frameworks */ = {
+		6B75A1F93B37EAECF291107A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -48,61 +48,61 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		05208CCBA7BF0FDBF8C064EA = {
+		060D680091630C19CA9D89A6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3D660B51545288B7AE32FFC2 /* Products */,
-				AEBE73669A9EEFC9FF999D4D /* Jalsa */,
-				3AE78908FD8B9BD257B30767 /* ملفات اللعبة */,
-			);
-			sourceTree = "<group>";
-		};
-		3AE78908FD8B9BD257B30767 /* ملفات اللعبة */ = {
-			isa = PBXGroup;
-			children = (
-				6D1C75D27A7A8EE9606BEA03 /* index.html */,
-				D719D2B4AB168C86BB92C265 /* privacy.html */,
-				E248BEE87520FFEFD143CC2C /* en */,
-				8853B81203F1E7140005E0D1 /* fonts */,
-				267E81456791D88A724C71F7 /* icons */,
-			);
-			name = "ملفات اللعبة";
-			path = ..;
-			sourceTree = "<group>";
-		};
-		3D660B51545288B7AE32FFC2 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				67E0328B50B0BAD8879A751F /* Jalsa.app */,
+				9DD255E7B32809D639901E4B /* Jalsa.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		AEBE73669A9EEFC9FF999D4D /* Jalsa */ = {
+		70AC6736861EDB58DB126BAA /* Web */ = {
 			isa = PBXGroup;
 			children = (
-				0E552CC36A35DB7FAF5A091C /* JalsaApp.swift */,
-				885247478F61AB133BBFDC4B /* GameViewController.swift */,
-				6657CF75F6CB0BA0B1E91455 /* BundledSiteHandler.swift */,
-				6AC1F315B2F70342AA84B87E /* HapticsHandler.swift */,
-				584365184E6D434645756B48 /* Assets.xcassets */,
-				A74360A37E0C227E157F5449 /* Info.plist */,
-				92FC90BBED24F961736997F4 /* InfoPlist.strings */,
+				F1895D2BF2C68317FC86C6E8 /* index.html */,
+				D596FECBB83E60532A82D7A4 /* privacy.html */,
+				343AD9311646BD18E128CCB0 /* en */,
+				B1B9925ED1C542AD4D78E1FF /* fonts */,
+				4DACA8CF97DFE406EB8BEF56 /* icons */,
+			);
+			name = Web;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		A13E59A7554E110B83D369D7 /* Jalsa */ = {
+			isa = PBXGroup;
+			children = (
+				69BB6B960641EE7ED2F0144B /* AppDelegate.swift */,
+				BB9A2BD75AC7664389E17A9E /* GameViewController.swift */,
+				2ECF7BC8C6FC0827BA7D6319 /* BundledSiteHandler.swift */,
+				008289B43505FDE549444536 /* HapticsHandler.swift */,
+				A977DB47E8E35FDA859AFCA7 /* Assets.xcassets */,
+				14FD8F6EE491A99E5BAD20CC /* Info.plist */,
+				B1619F268DD6FEB8E0F00149 /* InfoPlist.strings */,
 			);
 			name = Jalsa;
 			path = Jalsa;
 			sourceTree = "<group>";
 		};
+		E05CC8618999347E1B33B43D = {
+			isa = PBXGroup;
+			children = (
+				060D680091630C19CA9D89A6 /* Products */,
+				A13E59A7554E110B83D369D7 /* Jalsa */,
+				70AC6736861EDB58DB126BAA /* Web */,
+			);
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0CD6FD95B5C19950A058B158 /* Jalsa */ = {
+		D50584568B8604E41582D4D5 /* Jalsa */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = DA43BD7FEEDF43C2BFD9992C /* Build configuration list for PBXNativeTarget "Jalsa" */;
+			buildConfigurationList = 4865B75119286FC5DCFBADE5 /* Build configuration list for PBXNativeTarget "Jalsa" */;
 			buildPhases = (
-				4942343B442899012C55536A /* Sources */,
-				08510A1532329848C8613251 /* Frameworks */,
-				D90E2B8C2991677CC6CC50DE /* Resources */,
+				0DCF137C2F32CDD2075040C6 /* Sources */,
+				6B75A1F93B37EAECF291107A /* Frameworks */,
+				A2D2C3127D8888A2809A9E60 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -110,20 +110,20 @@
 			);
 			name = Jalsa;
 			productName = Jalsa;
-			productReference = 67E0328B50B0BAD8879A751F /* Jalsa.app */;
+			productReference = 9DD255E7B32809D639901E4B /* Jalsa.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		DB94479B9027D04001F74C4F /* Project object */ = {
+		4F9140FC651D328DDF265BF5 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 			};
-			buildConfigurationList = D76F95F08C9F53C54805E209 /* Build configuration list for PBXProject "Jalsa" */;
+			buildConfigurationList = 328AB55D36FB1E7F86C562AC /* Build configuration list for PBXProject "Jalsa" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ar;
 			hasScannedForEncodings = 0;
@@ -132,55 +132,55 @@
 				en,
 				Base,
 			);
-			mainGroup = 05208CCBA7BF0FDBF8C064EA;
+			mainGroup = E05CC8618999347E1B33B43D;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
-			productRefGroup = 3D660B51545288B7AE32FFC2 /* Products */;
+			productRefGroup = 060D680091630C19CA9D89A6 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0CD6FD95B5C19950A058B158 /* Jalsa */,
+				D50584568B8604E41582D4D5 /* Jalsa */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		D90E2B8C2991677CC6CC50DE /* Resources */ = {
+		A2D2C3127D8888A2809A9E60 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9667350F3F6A832C1379E946 /* Assets.xcassets in Resources */,
-				E5741B491444803619BB3396 /* InfoPlist.strings in Resources */,
-				89DBBA5D062F23855E130C06 /* index.html in Resources */,
-				F8B4EFAFBB7BB526D57B5DF7 /* privacy.html in Resources */,
-				94833FD86D80228F4CC65547 /* en in Resources */,
-				2FB3BF2CD80C5187F8739F42 /* fonts in Resources */,
-				92935A817AB61B8E63B5048F /* icons in Resources */,
+				ABBF9336399CB2391556951D /* Assets.xcassets in Resources */,
+				DBC1DB44718EFE02320A201E /* InfoPlist.strings in Resources */,
+				0F433A132176FE395A768E33 /* index.html in Resources */,
+				9896C420A746C3164A1FB2A3 /* privacy.html in Resources */,
+				09C07C79AAFBEC5E41754197 /* en in Resources */,
+				66EA25D4FCA4D7B9E1DB0DB8 /* fonts in Resources */,
+				E095C158281B56EA688CEFDA /* icons in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		4942343B442899012C55536A /* Sources */ = {
+		0DCF137C2F32CDD2075040C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				097C15987B8D8D8FB87AE98F /* JalsaApp.swift in Sources */,
-				E6D618F3ADF597C8834666B6 /* GameViewController.swift in Sources */,
-				0612BA35C482C6F57772EB0D /* BundledSiteHandler.swift in Sources */,
-				06BDACE8DEE7DCD328354446 /* HapticsHandler.swift in Sources */,
+				CE4BF7E499E360E084D1391D /* AppDelegate.swift in Sources */,
+				D473E14F6C3FB2A124D0B190 /* GameViewController.swift in Sources */,
+				3E9A2E55507C38C2361B5B90 /* BundledSiteHandler.swift in Sources */,
+				0E4B5C3D2CBF031A070AC18C /* HapticsHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		92FC90BBED24F961736997F4 /* InfoPlist.strings */ = {
+		B1619F268DD6FEB8E0F00149 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
-				930FCE0F145A4F2B3BD9E66E /* ar */,
-				66B10E7D676838955C257C25 /* en */,
+				30E039A488E6318DB6C53B9B /* ar */,
+				CF2D16CE027536FD891FB989 /* en */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -188,7 +188,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		162537336EE547BFD3368979 /* Release */ = {
+		12602FDD64C53405FD08DD30 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -206,9 +206,9 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 			};
-			name = Release;
+			name = Debug;
 		};
-		A550C7A3BDE17E69B45363CE /* Debug */ = {
+		735779EE9E89B2B941F9D0EE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -271,27 +271,7 @@
 			};
 			name = Debug;
 		};
-		A80EE80AAF7FBD69DC3FB708 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = Jalsa/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.cumds.jalsa.dev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-			};
-			name = Debug;
-		};
-		F1FB6CB084DB6ED90B7BF6D6 /* Release */ = {
+		AB281F582415B5C0936BAC2A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -347,28 +327,48 @@
 			};
 			name = Release;
 		};
+		D7C504A34BF373EA18EB76E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Jalsa/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.cumds.jalsa.dev;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D76F95F08C9F53C54805E209 /* Build configuration list for PBXProject "Jalsa" */ = {
+		328AB55D36FB1E7F86C562AC /* Build configuration list for PBXProject "Jalsa" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A550C7A3BDE17E69B45363CE /* Debug */,
-				F1FB6CB084DB6ED90B7BF6D6 /* Release */,
+				735779EE9E89B2B941F9D0EE /* Debug */,
+				AB281F582415B5C0936BAC2A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DA43BD7FEEDF43C2BFD9992C /* Build configuration list for PBXNativeTarget "Jalsa" */ = {
+		4865B75119286FC5DCFBADE5 /* Build configuration list for PBXNativeTarget "Jalsa" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				162537336EE547BFD3368979 /* Release */,
-				A80EE80AAF7FBD69DC3FB708 /* Debug */,
+				D7C504A34BF373EA18EB76E1 /* Release */,
+				12602FDD64C53405FD08DD30 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = DB94479B9027D04001F74C4F /* Project object */;
+	rootObject = 4F9140FC651D328DDF265BF5 /* Project object */;
 }
