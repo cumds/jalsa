@@ -2519,6 +2519,14 @@ var qrcode = function() {
   .grid .mode:nth-child(2){animation-delay:.04s}.grid .mode:nth-child(3){animation-delay:.08s}.grid .mode:nth-child(4){animation-delay:.12s}
   .grid .mode:nth-child(5){animation-delay:.16s}.grid .mode:nth-child(6){animation-delay:.2s}.grid .mode:nth-child(7){animation-delay:.24s}.grid .mode:nth-child(8){animation-delay:.28s}
 
+  /* ===== خلفية الشاشة الرئيسية ===== */
+  .wrap{isolation:isolate}
+  #homeBg{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);
+    background-image:radial-gradient(circle at 85% 12%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),
+      radial-gradient(circle at 10% 88%,color-mix(in srgb,var(--red) 8%,transparent),transparent 60%)}
+  #homeBg.live{background-image:none}
+  #s-home.on~#homeBg{display:block}
+
   /* ===== كرت الكشف ===== */
   .flipcard{perspective:1200px;height:54vh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   .fc-inner{position:relative;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
@@ -2692,8 +2700,9 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>Let's play</button>
-    <p class="count" style="opacity:.6">Version 16 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
+    <p class="count" style="opacity:.6">Version 17 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
   </section>
+  <div id="homeBg" aria-hidden="true"></div>
 
   <!-- القائمة -->
   <section class="screen" id="s-modes">
@@ -4003,5 +4012,6 @@ $('cardShare').onclick=async()=>{
 
 if('serviceWorker' in navigator && location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))}
 </script>
+<script type="module" src="../home-bg.js"></script>
 </body>
 </html>
