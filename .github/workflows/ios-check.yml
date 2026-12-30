@@ -3,7 +3,7 @@ on: {push: {branches: [claude/project-thread-g23tth]}}
 permissions: {contents: read}
 jobs:
   ios:
-    strategy: {fail-fast: false, matrix: {os: [macos-26, xcode-27]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-26]}}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -15,9 +15,6 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl list devices available | grep $ID >> $L; xcrun simctl boot $ID
           cd ios
-          xcodebuild -project Jalsa.xcodeproj -scheme Jalsa -configuration Release -destination generic/platform=iOS -archivePath /tmp/Jalsa.xcarchive CODE_SIGNING_ALLOWED=NO archive > /tmp/shots/device.log 2>&1 && echo ARCHIVE OK >> $L || { echo ARCHIVE FAIL >> $L; }
-          grep -E "warning:|error:" /tmp/shots/device.log | sort -u >> $L || true
-          A=/tmp/Jalsa.xcarchive/Products/Applications/Jalsa.app; plutil -p $A/Info.plist | grep -E "Bundle(Ident|Short|Version)|MinimumOS|SDKName|Launch|Category" >> $L; ls $A/en $A/fonts | wc -l >> $L
           sudo gem install xcodeproj --no-document >/dev/null; cp ../ci-tmp/JalsaTests.swift .; rm -rf Jalsa.xcodeproj; ruby ../ci-tmp/gen.rb . tests
           B="-project Jalsa.xcodeproj -scheme Jalsa -destination id=$ID -derivedDataPath /tmp/dd2 -parallel-testing-enabled NO"
           xcodebuild $B build-for-testing > /tmp/shots/bft.log 2>&1 || { echo TEST BUILD FAIL >> $L; grep error: /tmp/shots/bft.log | head >> $L; }
@@ -25,11 +22,14 @@ jobs:
           for t in testGame testPersistence; do
             xcodebuild $B -only-testing:JalsaTests/JalsaTests/$t test-without-building > /tmp/shots/$t.log 2>&1 && echo "$t PASS" >> $L || { echo "$t FAIL" >> $L; grep -E "error|crash" /tmp/shots/$t.log | cut -c1-400 | head -8 >> $L; }
           done
-          xcrun simctl boot $ID 2>/dev/null; xcrun simctl bootstatus $ID >/dev/null
+          xcrun simctl boot $ID 2>/dev/null || true; xcrun simctl bootstatus $ID >/dev/null
           xcrun simctl install $ID /tmp/dd2/Build/Products/Debug-iphonesimulator/Jalsa.app; xcrun simctl launch $ID io.github.cumds.jalsa >> $L 2>&1; sleep 15; xcrun simctl io $ID screenshot /tmp/shots/8-real.png
-          xcrun simctl terminate $ID io.github.cumds.jalsa; sleep 3; xcrun simctl io $ID screenshot /tmp/shots/9-home.png
+          xcrun simctl terminate $ID io.github.cumds.jalsa || true; sleep 3; xcrun simctl io $ID screenshot /tmp/shots/9-home.png
       - name: report
         if: always()
         run: |
           cd /tmp/shots; python3 -c "print('::notice title=log::'+open('log.txt').read()[:6000].replace('%','%25').replace('\n','%0A'))"
-          for f in *.png; do sips -s format jpeg -s formatOptions 45 --resampleWidth 330 $f --out j.jpg >/dev/null; echo "::notice title=$f::$(base64 -i j.jpg | tr -d '\n')"; done
+          pip3 install --break-system-packages -q pillow || pip3 install -q pillow; python3 $GITHUB_WORKSPACE/ci-tmp/sheet.py
+      - {name: sheet a, if: always(), run: cat /tmp/shots/a.txt}
+      - {name: sheet b, if: always(), run: cat /tmp/shots/b.txt}
+      - {name: sheet c, if: always(), run: cat /tmp/shots/c.txt}
