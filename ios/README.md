@@ -2,28 +2,34 @@
 
 مشروع Xcode يشغّل اللعبة كتطبيق آيفون. ملفات اللعبة تنحط داخل التطبيق، فيشتغل بدون نت من أول مرة، بالعربي والإنجليزي.
 
+- المعرّف (Bundle ID): `io.github.cumds.jalsa`
+- النسخة: 1.0.0، رقم البناء (Build): 1
+- يشتغل على iOS 15 أو أحدث، آيفون فقط، بالطول.
+
 ## وش تحتاج
-- جهاز ماك عليه Xcode 26 أو أحدث، مجاني من App Store. (Xcode 27 يحتاج ماك بمعالج Apple وعليه macOS 26.6 أو أحدث)
-- آيفون عليه iOS 15 أو أحدث. (مع Xcode 27 لازم iOS 17 أو أحدث)
-- كيبل، وحساب Apple عادي. ما تحتاج اشتراك المطورين المدفوع.
+- ماك عليه Xcode 26 أو أحدث من App Store. Apple ما تقبل رفع أقدم منه. (Xcode 27 يحتاج معالج Apple و macOS 26.6 أو أحدث)
+- للرفع على TestFlight: اشتراك Apple Developer المدفوع.
 
-## التجربة على آيفونك
-1. افتح `ios/Jalsa.xcodeproj`. لا تنقل مجلد `ios` لحاله، لأن المشروع ياخذ اللعبة من المجلد اللي فوقه.
-2. من قائمة Xcode ‏> Settings ‏> Accounts (أو Apple Accounts) أضف حساب Apple حقك.
-3. اضغط `Jalsa` فوق يسار، ثم تبويب **Signing & Capabilities**، ومن **Team** اختر اسمك وجنبه (Personal Team).
-4. وصّل الآيفون بالكيبل، افتحه، واضغط «الوثوق».
-5. اختر الآيفون من قائمة الأجهزة فوق، واضغط ▶︎.
-6. أول مرة يطلب الآيفون «وضع المطور»: الإعدادات > الخصوصية والأمن > وضع المطور، شغّله، ويعيد الجوال التشغيل. بعدها اضغط ▶︎ مرة ثانية.
-7. إذا طلعت «مطور غير موثوق»: الإعدادات > عام > VPN وإدارة الجهاز > حسابك > الوثوق. يحتاج نت.
+## ١. افتح المشروع وشغّله
+1. فك الضغط وافتح `ios/Jalsa.xcodeproj`. لا تنقل مجلد `ios` لحاله، لأن المشروع ياخذ اللعبة من المجلد اللي فوقه.
+2. من Xcode ‏> Settings ‏> Accounts (أو Apple Accounts) أضف حساب Apple اللي فيه الاشتراك.
+3. اضغط `Jalsa` (الأيقونة الزرقاء فوق يسار)، ثم **Signing & Capabilities**، ومن **Team** اختر فريقك المدفوع، مو اللي مكتوب جنبه (Personal Team).
+4. اختر من قائمة الأجهزة فوق أي محاكي iPhone، واضغط ▶︎. لازم تطلع شاشة الدلة وتقدر تلعب.
 
-إذا قال Xcode إن الـ Bundle Identifier محجوز، غيّره في نفس صفحة Signing لأي اسم خاص فيك، مثل `com.yourname.jalsa`.
+## ٢. ارفعه على TestFlight
+1. من قائمة الأجهزة فوق اختر **Any iOS Device (arm64)**.
+2. من القائمة: **Product ‏> Archive**، وانتظر لين تفتح نافذة Organizer.
+3. اضغط **Distribute App**، اختر **App Store Connect**، ثم **Distribute**.
+4. إذا ما أضفت التطبيق في App Store Connect من قبل، Xcode يطلب بياناته وقتها: الاسم «الجلسة - ألعاب الاستراحة»، و SKU ‏`jalsa-ios`.
+5. بعد الرفع تعالج Apple النسخة. بعدها افتح التطبيق في [App Store Connect](https://appstoreconnect.apple.com/apps) ‏> **TestFlight**، سوّ مجموعة في Internal Testing، وأضف نفسك.
+6. نزّل تطبيق TestFlight على الآيفون، واقبل الدعوة، وثبّت اللعبة.
 
-## حدود الحساب المجاني
-- التطبيق يوقف بعد ٧ أيام. وصّل الجوال واضغط ▶︎ من جديد، ولا تحذف التطبيق عشان ما تروح الأسماء والنتائج.
-- ٣ تطبيقات كحد أقصى على الجهاز.
-- ما تقدر ترسله لغيرك ولا تنشره في App Store، هذا يحتاج اشتراك Apple Developer.
+كل رفعة جديدة تحتاج رقم Build أكبر: Jalsa ‏> General ‏> Identity ‏> Build.
 
-المصدر: [مقارنة العضويات من Apple](https://developer.apple.com/support/compare-memberships) و[متطلبات Xcode](https://developer.apple.com/xcode/system-requirements)، بتاريخ 2026-12-22.
+## تجربة مجانية بدون اشتراك
+غيّر Bundle Identifier إلى `io.github.cumds.jalsa.dev`، واختر (Personal Team)، ووصّل الآيفون بالكيبل، واضغط ▶︎. أول مرة شغّل «وضع المطور» من الإعدادات > الخصوصية والأمن، ثم وثّق حسابك من الإعدادات > عام > VPN وإدارة الجهاز. التطبيق يوقف بعد ٧ أيام وترجّعه بضغطة ▶︎. رجّع المعرّف قبل الرفع على المتجر.
 
 ## تحديث اللعبة
-عدّل `index.html` أو `en/index.html` في جذر المستودع كالعادة، ثم اضغط ▶︎. ما فيه نسخة ثانية من اللعبة داخل `ios/`. عكس نسخة الموقع، التطبيق ما يتحدّث لحاله.
+عدّل `index.html` أو `en/index.html` في جذر المستودع كالعادة. ما فيه نسخة ثانية من اللعبة داخل `ios/`. عكس نسخة الموقع، التطبيق ما يتحدّث لحاله، وكل تحديث للعبة يحتاج رفعة جديدة.
+
+المصادر، بتاريخ 2026-12-30: [الرفع من Xcode](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)، [متطلبات الرفع](https://developer.apple.com/news/upcoming-requirements/)، [متطلبات Xcode](https://developer.apple.com/xcode/system-requirements)، [حدود الحساب المجاني](https://developer.apple.com/support/compare-memberships).
