@@ -2469,7 +2469,8 @@ var qrcode = function() {
   @keyframes in{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 
   /* ===== الافتتاحية ===== */
-  #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#3d2a16 0%,#1a1410 62%);display:flex;flex-direction:column;justify-content:space-between;
+  /* الافتتاحية داكنة في الوضعين، فألوانها ثابتة */
+  #splash{--text:#f6ece0;--muted:#bfa98f;--line:#4a3a2b;color:var(--text);position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#3d2a16 0%,#1a1410 62%);display:flex;flex-direction:column;justify-content:space-between;
     cursor:pointer;transition:opacity .5s ease,transform .5s ease}
   #splash.bye{opacity:0;transform:scale(1.08);pointer-events:none}
   #splash .sadu{height:30px;background-size:48px 24px}
@@ -2506,7 +2507,10 @@ var qrcode = function() {
   @keyframes tw{from{opacity:.35}to{opacity:.85}}
 
   /* ===== القائمة ===== */
-  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:4}
+  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:4}
+  /* الشريط يوقف تحت الأزرار العلوية، والبطاقات تتغبّش وراها وهي تمر */
+  #s-modes::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 64px);z-index:3;pointer-events:none;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 calc(100% - 6px),transparent);mask-image:linear-gradient(#000 calc(100% - 6px),transparent)}
   .tab{flex:1;background:none;color:var(--muted);padding:11px 6px;border-radius:999px;font-size:17px;font-weight:600}
   .tab.on{background:var(--gold);color:var(--on-gold)}
   .tabp{display:none}.tabp.on{display:grid}
@@ -2692,7 +2696,7 @@ var qrcode = function() {
       <div class="hint" id="pHint"></div>
     </div>
     <button class="btn" id="toModes" disabled>Let's play</button>
-    <p class="count" style="opacity:.6">Version 16 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
+    <p class="count" style="opacity:.6">Version 18 · <a href="https://cumds.github.io/jalsa/privacy.html#en" style="color:inherit">Privacy policy</a></p>
   </section>
 
   <!-- القائمة -->
@@ -3313,7 +3317,7 @@ function anim(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.
 // ================= الوضع النهاري =================
 let theme=store.get('jalsa_theme','dark');
 function applyTheme(){document.documentElement.dataset.theme=theme;$('thm').textContent=theme==='light'?'🌙':'☀️';
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='light'?'#f7f0e4':'#1a1410'}
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='light'&&!document.querySelector('#splash:not(.bye)')?'#f7f0e4':'#1a1410'}
 $('thm').onclick=()=>{theme=theme==='light'?'dark':'light';store.set('jalsa_theme',theme);applyTheme()};
 applyTheme();
 
@@ -3324,7 +3328,7 @@ const LANG='en', HAS_EN=true;
   if(LANG==='ar'&&store.get('jalsa_lang','ar')==='en'&&location.protocol==='https:')location.replace('en/');})();
 
 // ================= الافتتاحية =================
-function closeSplash(){const sp=$('splash');if(!sp||sp.classList.contains('bye'))return;sp.classList.add('bye');
+function closeSplash(){const sp=$('splash');if(!sp||sp.classList.contains('bye'))return;sp.classList.add('bye');applyTheme();
   setTimeout(()=>{try{unlockAudio();SFX.win()}catch(e){}},30);setTimeout(()=>sp.remove(),550)}
 $('splash').addEventListener('click',closeSplash);
 
